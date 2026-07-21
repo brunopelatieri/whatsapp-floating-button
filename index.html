@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo — WhatsApp Floating Button</title>
+<meta name="description" content="Demonstração do botão flutuante de WhatsApp: leve, responsivo, animado e sem dependências.">
+<style>
+  :root{
+    --ink:#1b1f23;
+    --muted:#5b6470;
+    --wa:#25D366;
+    --wa-dark:#128C7E;
+    --paper:#fbfbfa;
+    --line:#e7e9ec;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:56px 20px 120px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--wa-dark);font-weight:700;
+    background:rgba(37,211,102,.1);
+    padding:6px 12px;border-radius:999px;margin-bottom:18px;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--wa);}
+  h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 14px;letter-spacing:-.02em;}
+  .lead{font-size:18px;color:var(--muted);max-width:56ch;margin:0 0 40px;}
+  .card{
+    border:1px solid var(--line);border-radius:16px;padding:24px;
+    background:#fff;margin-bottom:16px;
+  }
+  .card h2{font-size:16px;margin:0 0 8px;}
+  .card p{margin:0;color:var(--muted);font-size:15px;}
+  code{
+    background:#f0f2f5;padding:2px 6px;border-radius:6px;
+    font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  footer{color:var(--muted);font-size:13px;margin-top:48px;}
+  footer a{color:var(--wa-dark);}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span> Demo ao vivo</span>
+    <h1>Botão flutuante de WhatsApp</h1>
+    <p class="lead">
+      Role a página, redimensione a janela ou abra pelo celular: o botão verde
+      no canto inferior é o script completo rodando — sem plugin, sem build,
+      sem dependências.
+    </p>
+
+    <div class="card">
+      <h2>Como testar</h2>
+      <p>
+        Toque no botão flutuante no canto da tela para abrir uma conversa de
+        WhatsApp já com uma mensagem pré-preenchida. No desktop, passe o
+        mouse por cima para ver a animação de destaque.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Uma única linha de instalação</h2>
+      <p>
+        Este widget inteiro é carregado por uma tag <code>&lt;script&gt;</code>
+        com atributos <code>data-*</code>. Veja o código-fonte desta página
+        para o exemplo completo.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Sem plugin pesado</h2>
+      <p>
+        Menos de 7&nbsp;KB minificado, sem jQuery, sem chamadas externas além
+        do próprio WhatsApp. Pensado para funcionar em qualquer site,
+        inclusive WordPress.
+      </p>
+    </div>
+
+    <footer>
+      Projeto open source por
+      <a href="https://brunogoulart.com.br" target="_blank" rel="noopener">Bruno Goulart</a>
+      · <a href="https://github.com/brunopelatieri/whatsapp-floating-button" target="_blank" rel="noopener">ver no GitHub</a>
+    </footer>
+  </div>
+
+  <!--
+    Exemplo de instalação — troque data-phone pelo número real
+    (código do país + DDD + número, apenas dígitos).
+  -->
+  <script
+    src="../whatsapp-floating-button.js"
+    data-phone="5511999999999"
+    data-message="Olá! Vi o site e gostaria de mais informações."
+    data-position="right"
+    data-color="#25D366"
+    data-greeting="true"
+    data-greeting-text="Precisa de ajuda? Fale conosco! 👋"
+    data-greeting-delay="2000"
+    async
+    defer
+  ></script>
+</body>
+</html>
