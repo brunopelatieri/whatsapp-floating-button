@@ -1,0 +1,17 @@
+/*
+Theme Name:   Seu Tema Child
+Description:  Child theme mínimo criado apenas para adicionar customizações
+              (como o WhatsApp Floating Button) sem editar arquivos do tema
+              original — necessário quando o tema pai organiza functions.php
+              dentro de uma `class { ... }` (comum em temas premium como
+              Total, Avada, Enfold, Divi).
+Author:       Seu Nome
+Template:     nome-da-pasta-do-tema-pai
+Version:      1.0.0
+Text Domain:  seu-tema-child
+*/
+
+/*
+ * O CSS do tema pai é carregado via functions.php (wp_enqueue_style),
+ * então normalmente não é necessário usar @import aqui.
+ */

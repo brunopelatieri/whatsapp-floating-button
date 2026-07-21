@@ -78,8 +78,13 @@ whatsapp-floating-button/
 ├── demo/
 │   └── index.html                    # Página de demonstração
 ├── wordpress/
-│   └── functions-snippet.php         # Snippet pronto para WordPress
+│   ├── functions-snippet.php         # Snippet pronto (hooks nativos, sem classe)
+│   └── child-theme-example/          # Child theme mínimo para temas que usam class{}
+│       ├── style.css
+│       ├── functions.php
+│       └── assets/js/whatsapp-floating-button.min.js
 ├── LICENSE
+├── CHANGELOG.md
 └── README.md
 ```
 
@@ -115,6 +120,13 @@ Cole antes do `</body>`:
 Esse método usa apenas os hooks nativos do WordPress
 (`wp_enqueue_scripts` e `script_loader_tag`) — nenhuma dependência nova é
 adicionada ao seu site.
+
+> ⚠️ **Deu erro `unexpected identifier "add_action", expecting "function"`?**
+> Isso acontece quando o `functions.php` do seu tema organiza tudo dentro de
+> uma `class { ... }` (comum em temas premium como Total, Avada, Enfold,
+> Divi). Nesse caso **nunca edite o `functions.php` do tema original** — use
+> um child theme. Veja o exemplo pronto em
+> [`wordpress/child-theme-example/`](wordpress/child-theme-example/).
 
 #### Opção 3 — WordPress via editor de HTML (sem tocar em código)
 
@@ -243,6 +255,13 @@ Paste before `</body>`:
 
 This method relies only on native WordPress hooks (`wp_enqueue_scripts` and
 `script_loader_tag`) — no new dependency is added to your site.
+
+> ⚠️ **Getting `unexpected identifier "add_action", expecting "function"`?**
+> This happens when your theme's `functions.php` wraps everything inside a
+> `class { ... }` (common in premium themes like Total, Avada, Enfold,
+> Divi). In that case **never edit the parent theme's `functions.php`** —
+> use a child theme instead. A ready-to-use example lives in
+> [`wordpress/child-theme-example/`](wordpress/child-theme-example/).
 
 #### Option 3 — WordPress via a "custom scripts" field
 
