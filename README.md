@@ -78,11 +78,9 @@ whatsapp-floating-button/
 ├── demo/
 │   └── index.html                    # Página de demonstração
 ├── wordpress/
-│   ├── functions-snippet.php         # Snippet pronto (hooks nativos, sem classe)
-│   └── child-theme-example/          # Child theme mínimo para temas que usam class{}
-│       ├── style.css
-│       ├── functions.php
-│       └── assets/js/whatsapp-floating-button.min.js
+│   ├── whatsapp-floating-button-embed.html   # Bloco único copiar-e-colar
+│   ├── TUTORIAL-INSTALACAO.md                # Guia: widget, footer.php, mu-plugin, plugin
+│   └── wafb-mu-plugin.php                    # Pronto para wp-content/mu-plugins/
 ├── LICENSE
 ├── CHANGELOG.md
 └── README.md
@@ -90,8 +88,8 @@ whatsapp-floating-button/
 
 ### 🚀 Instalação
 
-Não é necessário build, `npm install` ou qualquer ferramenta. É um script
-que se auto-configura a partir dos atributos da própria tag `<script>`.
+Não é necessário build, `npm install` ou qualquer ferramenta em nenhum dos
+cenários abaixo.
 
 #### Opção 1 — HTML puro / qualquer site
 
@@ -110,34 +108,41 @@ Cole antes do `</body>`:
 
 #### Opção 2 — WordPress, sem plugin (recomendado)
 
-1. Suba o arquivo `whatsapp-floating-button.min.js` para
-   `/wp-content/themes/seu-tema/assets/js/`.
-2. Cole o conteúdo de [`wordpress/functions-snippet.php`](wordpress/functions-snippet.php)
-   no `functions.php` do seu **tema filho** (ou em um plugin simples de
-   snippets, como o WPCode).
-3. Ajuste `data-phone` e `data-message` com seus dados.
+1. Abra [`wordpress/whatsapp-floating-button-embed.html`](wordpress/whatsapp-floating-button-embed.html)
+   e edite `phone` e `message` no topo do script.
+2. Cole o conteúdo inteiro em um **Widget de HTML Personalizado**
+   (Aparência → Widgets → área de rodapé). Widgets ficam salvos no banco
+   de dados, então sobrevivem a atualizações do tema.
+3. Pronto — nenhum arquivo de tema precisa ser editado.
 
-Esse método usa apenas os hooks nativos do WordPress
-(`wp_enqueue_scripts` e `script_loader_tag`) — nenhuma dependência nova é
-adicionada ao seu site.
+Guia completo, com alternativas para temas sem área de widget (edição de
+`footer.php`, mu-plugin, ou plugin de snippets como último recurso), em
+[`wordpress/TUTORIAL-INSTALACAO.md`](wordpress/TUTORIAL-INSTALACAO.md).
 
-> ⚠️ **Deu erro `unexpected identifier "add_action", expecting "function"`?**
-> Isso acontece quando o `functions.php` do seu tema organiza tudo dentro de
-> uma `class { ... }` (comum em temas premium como Total, Avada, Enfold,
-> Divi). Nesse caso **nunca edite o `functions.php` do tema original** — use
-> um child theme. Veja o exemplo pronto em
-> [`wordpress/child-theme-example/`](wordpress/child-theme-example/).
+> ⚠️ **Evite editar o `functions.php` do tema diretamente.** Muitos temas
+> premium (Total, Avada, Enfold, Divi) organizam `functions.php` dentro de
+> uma `class { ... }`, e colar hooks soltos ali causa erros de sintaxe. O
+> método do Widget acima evita esse problema por completo.
 
-#### Opção 3 — WordPress via editor de HTML (sem tocar em código)
+#### Opção 3 — WordPress via mu-plugin (mais robusto, sem plugin instalado)
 
-Se você já usa um plugin leve de "inserir scripts" (ex.: *Insert Headers and
-Footers*, ou o campo *Rodapé* do seu tema/Elementor), cole o mesmo snippet da
-**Opção 1** no rodapé do site. Nenhum plugin de "botão do WhatsApp" é
-necessário.
+Para quem quer o botão garantido em 100% das páginas sem depender de área
+de widget nem de tema nenhum: use
+[`wordpress/wafb-mu-plugin.php`](wordpress/wafb-mu-plugin.php) — edite o
+telefone e a mensagem no topo do arquivo e envie para
+`wp-content/mu-plugins/` via FTP ou Gerenciador de Arquivos. Roda
+automaticamente, sem ativação, e nunca é sobrescrito por atualização de
+tema.
 
 ### ⚙️ Configuração
 
-Todas as opções são lidas dos atributos `data-*` da tag `<script>`:
+> Esta tabela vale para a **Opção 1** (`whatsapp-floating-button.min.js`
+> auto-hospedado), que lê tudo dos atributos `data-*` da própria tag
+> `<script>`. Se você está usando WordPress (Opção 2 ou 3), a
+> configuração é feita de outro jeito — como chaves de um objeto `cfg` em
+> JavaScript, direto no arquivo. Veja a
+> [tabela de personalização equivalente](wordpress/TUTORIAL-INSTALACAO.md#personalização-rápida)
+> no tutorial de WordPress (as opções são as mesmas, só muda a sintaxe).
 
 | Atributo               | Padrão                                    | Descrição                                                        |
 |-------------------------|--------------------------------------------|--------------------------------------------------------------------|
@@ -246,35 +251,42 @@ Paste before `</body>`:
 
 #### Option 2 — WordPress, no plugin (recommended)
 
-1. Upload `whatsapp-floating-button.min.js` to
-   `/wp-content/themes/your-theme/assets/js/`.
-2. Paste the contents of [`wordpress/functions-snippet.php`](wordpress/functions-snippet.php)
-   into your **child theme**'s `functions.php` (or a lightweight snippets
-   plugin such as WPCode).
-3. Update `data-phone` and `data-message` with your own values.
+1. Open [`wordpress/whatsapp-floating-button-embed.html`](wordpress/whatsapp-floating-button-embed.html)
+   and edit `phone` and `message` at the top of the script.
+2. Paste the whole content into a **Custom HTML widget**
+   (Appearance → Widgets → footer area). Widgets are stored in the
+   database, so they survive theme updates.
+3. Done — no theme file needs to be edited.
 
-This method relies only on native WordPress hooks (`wp_enqueue_scripts` and
-`script_loader_tag`) — no new dependency is added to your site.
+Full guide, with alternatives for themes without a widget area (editing
+`footer.php`, mu-plugin, or a snippets plugin as a last resort), in
+[`wordpress/TUTORIAL-INSTALACAO.md`](wordpress/TUTORIAL-INSTALACAO.md)
+(Portuguese; English speakers can follow the file paths and code blocks
+directly).
 
-> ⚠️ **Getting `unexpected identifier "add_action", expecting "function"`?**
-> This happens when your theme's `functions.php` wraps everything inside a
-> `class { ... }` (common in premium themes like Total, Avada, Enfold,
-> Divi). In that case **never edit the parent theme's `functions.php`** —
-> use a child theme instead. A ready-to-use example lives in
-> [`wordpress/child-theme-example/`](wordpress/child-theme-example/).
+> ⚠️ **Avoid editing the theme's `functions.php` directly.** Many premium
+> themes (Total, Avada, Enfold, Divi) wrap `functions.php` inside a
+> `class { ... }`, and pasting loose hooks there causes syntax errors. The
+> Widget method above avoids this entirely.
 
-#### Option 3 — WordPress via a "custom scripts" field
+#### Option 3 — WordPress via mu-plugin (most robust, no plugin installed)
 
-If you already use a lightweight "insert scripts" plugin (e.g. *Insert
-Headers and Footers*, or your theme's/Elementor's footer field), paste the
-same snippet from **Option 1** into the site footer. No "WhatsApp button"
-plugin required.
+For a button guaranteed on 100% of pages, independent of widget areas or
+theme structure: use
+[`wordpress/wafb-mu-plugin.php`](wordpress/wafb-mu-plugin.php) — edit the
+phone and message at the top and upload it to `wp-content/mu-plugins/` via
+FTP or File Manager. It runs automatically, no activation needed, and is
+never overwritten by a theme update.
 
 ### ⚙️ Configuration (EN)
 
-All options are read from `data-*` attributes on the `<script>` tag —
-see the [Portuguese configuration table](#️-configuração) above for the full
-reference (attribute names are identical in both languages).
+> This table applies to **Option 1** (self-hosted
+> `whatsapp-floating-button.min.js`), which reads everything from `data-*`
+> attributes on the `<script>` tag. If you're using WordPress (Option 2 or
+> 3), configuration works differently — as keys on a JavaScript `cfg`
+> object directly inside the file. See the
+> [equivalent configuration table](wordpress/TUTORIAL-INSTALACAO.md#personalização-rápida)
+> in the WordPress tutorial (same options, different syntax).
 
 ### Compatibility
 
