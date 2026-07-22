@@ -98,7 +98,7 @@
     + '@media (min-width:768px){.wafb-icon{width:32px;height:32px;}}'
 
     + '.wafb-badge{position:absolute;top:-2px;' + (side === 'right' ? 'left' : 'right') + ':-2px;width:16px;height:16px;'
-    + 'border-radius:50%;background:#FF3B30;border:2px solid #fff;animation:wafb-badge-pulse 1.8s ease-in-out infinite;}'
+    + 'border-radius:50%;background:#8EFF30;border:2px solid #fff;animation:wafb-badge-pulse 1.8s ease-in-out infinite;}'
 
     + '.wafb-tooltip{position:relative;max-width:240px;background:#fff;color:#2a2f32;padding:12px 34px 12px 14px;'
     + 'border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:14px;line-height:1.4;'
