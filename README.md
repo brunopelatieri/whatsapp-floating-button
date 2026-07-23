@@ -307,6 +307,6 @@ animations).
 <img src="https://bru.ia.br/001_repo_external/og-image.webp" width="72" style="border-radius:50%" alt="Bruno Goulart"/>
 
 **Bruno Goulart** — Full Stack Developer & AI Automation Specialist
-[brunogoulart.com.br](https://brunogoulart.com.br) · [GitHub](https://github.com/brunopelatieri) · [bru.ia.br](https://bru.ia.br)
+[Bio](https://bio.brunogoulart.com.br) · [brunogoulart.com.br](https://brunogoulart.com.br) · [GitHub](https://github.com/brunopelatieri)
 
 </div>
